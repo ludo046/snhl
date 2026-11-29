@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: VOTRE-COMPTE/VOTRE-DEPOT
+  repo: ludo046/snhl
   branch: main
 
 publish_mode: simple
