@@ -11,19 +11,6 @@ const STATS = [
   { valeur: 80, suffixe: "", label: "adhérents passionnés" }
 ];
 
-// ====== AGENDA DE SECOURS ======
-// Utilisé uniquement si evenements.json est introuvable (ex. ouverture directe du fichier).
-const EVENEMENTS_SECOURS = [
-  {
-    date: "2026-12-01",
-    heure: "18:30",
-    titre: "Entraînement",
-    lieu: "Stade municipal",
-    type: "Entraînement",
-    description: "Séance d'allures spécifiques. Ouvert à tous."
-  }
-];
-
 // ====== GALERIE : photos libres de droit (Wikimedia Commons) ======
 // ATTENTION : noms de fichiers à vérifier un par un sur leur page Wikimedia
 // (licence, auteur et contenu). Remplacez ceux qui ne fonctionnent pas.
@@ -61,32 +48,46 @@ if (STATS.length > 0) {
 }
 
 // ---------- Dates ----------
+// ---------- Supabase ----------
+const sb = supabase.createClient(
+  'https://enlqvkhxwsefufkufzhq.supabase.co',
+  'sb_publishable_wJtsIzIc-6cKxyGrcKyEFg_sUMNkh5N'
+);
+
+// ---------- Dates ----------
 const mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 const jours = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
 
 let evenements = [];
 let filtreActif = "Tous";
 
-// Charge evenements.json ; en cas d'échec, utilise l'agenda de secours
+// Lit la table evenements dans Supabase
 async function chargerEvenements() {
-  try {
-    const reponse = await fetch("evenements.json", { cache: "no-store" });
-    if (!reponse.ok) throw new Error("introuvable");
-    const donnees = await reponse.json();
-    return donnees.evenements || [];
-  } catch (erreur) {
-    return EVENEMENTS_SECOURS;
+  const { data, error } = await sb
+    .from('evenements')
+    .select('*')
+    .order('date', { ascending: true })
+    .order('heure', { ascending: true });
+  if (error) {
+    console.error('Lecture des événements impossible :', error.message);
+    return [];
   }
+  return data || [];
+}
+
+// L'heure peut arriver sous la forme "18:30" ou "18:30:00"
+function heureCourte(h) {
+  return h ? String(h).slice(0, 5) : "00:00";
 }
 
 function aVenir() {
   const maintenant = new Date();
   return evenements
-    .map((e, id) => {
-      const [h, m] = e.heure.split(":").map(Number);
+    .map((e, idx) => {
+      const [h, m] = heureCourte(e.heure).split(":").map(Number);
       const debut = new Date(e.date + "T00:00:00");
       debut.setHours(h, m, 0, 0);
-      return { ...e, id, debut };
+      return { ...e, idx, debut };
     })
     .filter(e => e.debut >= maintenant)
     .sort((a, b) => a.debut - b.debut);
@@ -108,14 +109,14 @@ function majCompte() {
   document.getElementById("c-m").textContent = String(m).padStart(2, "0");
   document.getElementById("c-s").textContent = String(s).padStart(2, "0");
   document.getElementById("compte-prochain").textContent =
-    `${prochain.titre} · ${prochain.heure.replace(":", "h")} · ${prochain.lieu}`;
+    `${prochain.titre} · ${heureCourte(prochain.heure).replace(":", "h")} · ${prochain.lieu || ""}`;
 }
 
 // ---------- Agenda ----------
 const conteneur = document.getElementById("liste-evenements");
 
 function afficherAgenda() {
-  const liste = aVenir().filter(e => filtreActif === "Tous" || e.type === filtreActif);
+  const liste = aVenir().filter(e => filtreActif === "Tous" || e.categorie === filtreActif);
   if (liste.length === 0) {
     conteneur.innerHTML = '<p class="vide">Aucun événement pour le moment. Revenez bientôt !</p>';
     return;
@@ -128,12 +129,12 @@ function afficherAgenda() {
         <small>${mois[e.debut.getMonth()]}</small>
       </div>
       <div>
-        <h3>${e.titre} · ${e.heure.replace(":", "h")}</h3>
-        <p>${e.lieu} — ${e.description}</p>
+        <h3>${e.titre} · ${heureCourte(e.heure).replace(":", "h")}</h3>
+        <p>${e.lieu || ""} — ${e.description || ""}</p>
       </div>
       <div class="evenement-droite">
-        <span class="type">${e.type}</span>
-        <button class="ics" data-id="${e.id}">Ajouter à mon agenda</button>
+        <span class="type">${e.categorie || ""}</span>
+        <button class="ics" data-id="${e.idx}">Ajouter à mon agenda</button>
       </div>
     </div>
   `).join("");
@@ -154,7 +155,7 @@ conteneur.addEventListener("click", e => {
 });
 
 function telechargerIcs(e) {
-  const [h, m] = e.heure.split(":").map(Number);
+  const [h, m] = heureCourte(e.heure).split(":").map(Number);
   const debut = new Date(e.date + "T00:00:00");
   debut.setHours(h, m, 0, 0);
   const fin = new Date(debut.getTime() + 90 * 60000);
@@ -166,13 +167,13 @@ function telechargerIcs(e) {
   const contenu = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SNHL//FR",
     "BEGIN:VEVENT",
-    `UID:${e.date}-${e.heure.replace(":", "")}@snhl`,
+    `UID:${e.id || e.date + "-" + e.heure}@snhl`,
     `DTSTAMP:${fmt(new Date())}`,
     `DTSTART:${fmt(debut)}`,
     `DTEND:${fmt(fin)}`,
     `SUMMARY:${e.titre} - Sport Nature Haute Lozère`,
-    `LOCATION:${e.lieu}`,
-    `DESCRIPTION:${e.description}`,
+    `LOCATION:${e.lieu || ""}`,
+    `DESCRIPTION:${e.description || ""}`,
     "END:VEVENT", "END:VCALENDAR"
   ].join("\r\n");
   const url = URL.createObjectURL(new Blob([contenu], { type: "text/calendar;charset=utf-8" }));
@@ -182,6 +183,7 @@ function telechargerIcs(e) {
   lien.click();
   URL.revokeObjectURL(url);
 }
+
 
 // ---------- Menu mobile ----------
 const burger = document.getElementById("burger");
