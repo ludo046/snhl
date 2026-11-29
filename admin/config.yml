@@ -1,0 +1,24 @@
+backend:
+  name: github
+  repo: VOTRE-COMPTE/VOTRE-DEPOT
+  branch: main
+
+publish_mode: simple
+
+collections:
+  - name: "agenda"
+    label: "Agenda"
+    file: "evenements.json"
+    format: "json"
+    fields:
+      - name: "evenements"
+        label: "Événements"
+        widget: "list"
+        summary: "{{titre}} · {{date}} · {{heure}}"
+        fields:
+          - { label: "Titre", name: "titre", widget: "string", hint: "Ex. Entraînement sur piste" }
+          - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+          - { label: "Heure", name: "heure", widget: "string", pattern: ['^([01]\d|2[0-3]):[0-5]\d$', "Format HH:MM, ex. 18:30"] }
+          - { label: "Lieu", name: "lieu", widget: "string" }
+          - { label: "Type", name: "type", widget: "select", options: ["Entraînement", "Sortie", "Course"] }
+          - { label: "Description", name: "description", widget: "text", required: false }

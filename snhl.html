@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course à pied et trail à Saint-Chély-d'Apcher | SNHL Lozère</title>
+  <meta name="description" content="Club de course à pied et trail à Saint-Chély-d'Apcher, en Lozère. Entraînements, sorties nature, ouvert à tous. Deux séances d'essai offertes.">
+  <link rel="canonical" href="https://VOTRE-SITE.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sport Nature Haute Lozère · Course à pied et trail">
+  <meta property="og:description" content="Courir en Lozère, sans laisser personne derrière. Entraînements et sorties nature à Saint-Chély-d'Apcher.">
+  <meta property="og:image" content="https://VOTRE-SITE.netlify.app/images/hero-poster.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsClub",
+    "name": "Sport Nature Haute Lozère",
+    "description": "Club de course à pied et de trail à Saint-Chély-d'Apcher, ouvert à tous les niveaux.",
+    "url": "https://VOTRE-SITE.netlify.app/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Saint-Chély-d'Apcher",
+      "addressRegion": "Lozère",
+      "addressCountry": "FR"
+    },
+    "email": "contact@exemple.fr",
+    "telephone": "+33000000000",
+    "sport": "Running"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #121212;
+      --bg-2: #1c1c1c;
+      --bg-3: #252525;
+      --texte: #f2f2f2;
+      --gris: #a8a8a8;
+      --accent: #ff7a1a;
+      --accent-clair: #ffb36b;
+      --accent-fonce: #e0640a;
+      --rayon: 12px;
+      --hero-img: none;
+      --contact-img: none;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--texte);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent); }
+    button { font: inherit; }
+    strong { color: var(--texte); }
+
+    /* ===== Barre de progression ===== */
+    .progres {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-clair));
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      z-index: 300;
+    }
+
+    /* ===== Navigation ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(18,18,18,0.6);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      transition: padding 0.3s, background 0.3s;
+    }
+    header.defile { padding: 0.6rem 5%; background: rgba(18,18,18,0.95); }
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-weight: 800; font-size: 1.2rem; letter-spacing: 1px;
+      color: var(--texte); text-decoration: none;
+    }
+    .logo img {
+      height: 44px;
+      width: auto;
+      background: #ffffff;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .logo span { color: var(--accent); }
+    header nav { display: flex; gap: 1.5rem; }
+    header nav a {
+      color: var(--texte);
+      text-decoration: none;
+      font-size: 0.95rem;
+      position: relative;
+    }
+    header nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    header nav a:hover::after { width: 100%; }
+    .burger {
+      display: none;
+      background: none;
+      border: 0;
+      color: var(--texte);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* ===== Boutons ===== */
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #111;
+      padding: 0.9rem 1.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.3s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--accent-fonce);
+      border-color: var(--accent-fonce);
+      box-shadow: 0 10px 30px rgba(255,122,26,0.3);
+    }
+    .btn-secondaire {
+      background: transparent;
+      color: var(--texte);
+      border: 2px solid var(--texte);
+    }
+    .btn-secondaire:hover { background: var(--texte); color: #111; box-shadow: none; border-color: var(--texte); }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5% 4rem;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(18,18,18,0.85) 85%, var(--bg) 100%),
+        var(--hero-img) center/cover no-repeat,
+        linear-gradient(135deg, #1a1a1a, #2a2a2a);
+      background-attachment: scroll, fixed, scroll;
+      overflow: hidden;
+    }
+    .hero .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: saturate(0.85);
+    }
+    .hero .hero-voile {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.75) 70%, var(--bg) 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 4px 4px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero > .contenu-hero { position: relative; z-index: 1; }
+    .hero .sur-titre {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 7vw, 5.8rem);
+      line-height: 1.02;
+      margin-bottom: 1.2rem;
+      max-width: 950px;
+      font-weight: 800;
+    }
+    .mot {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: monte 0.8s cubic-bezier(.2,.7,.2,1) forwards;
+      animation-delay: calc(var(--i) * 0.12s + 0.2s);
+    }
+    @keyframes monte { to { opacity: 1; transform: none; } }
+    .degrade {
+      background: linear-gradient(90deg, var(--accent), var(--accent-clair));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.intro {
+      max-width: 580px;
+      color: #ddd;
+      font-size: 1.1rem;
+      margin-bottom: 2.2rem;
+    }
+    .hero .actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ===== Compte à rebours ===== */
+    .compte { margin-top: 2.5rem; }
+    .compte-titre {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gris);
+      margin-bottom: 0.8rem;
+    }
+    .compte-grille { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .unite {
+      background: rgba(28,28,28,0.8);
+      backdrop-filter: blur(6px);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      min-width: 82px;
+      text-align: center;
+      border-bottom: 3px solid var(--accent);
+    }
+    .unite strong {
+      display: block;
+      font-size: 1.9rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .unite span { font-size: 0.72rem; color: var(--gris); text-transform: uppercase; letter-spacing: 1px; }
+    .compte-prochain { margin-top: 0.8rem; color: #ddd; font-size: 0.95rem; }
+
+    .defile-indice {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      color: var(--gris);
+      font-size: 0.8rem;
+      animation: rebond 2s infinite;
+    }
+    @keyframes rebond {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 8px); }
+    }
+
+    /* ===== Chiffres clés ===== */
+    .chiffres {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      padding: 3rem 5%;
+      background: var(--bg-2);
+      text-align: center;
+    }
+    .chiffre strong {
+      display: block;
+      font-size: 2.6rem;
+      color: var(--accent);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .chiffre span { color: var(--gris); font-size: 0.95rem; }
+
+    /* ===== Sections ===== */
+    section { padding: 5rem 5%; }
+    .titre-section { margin-bottom: 3rem; }
+    .etiquette {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .titre-section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-top: 0.4rem; line-height: 1.15; }
+    .titre-section p { color: var(--gris); max-width: 680px; margin-top: 0.8rem; }
+    .texte-long { max-width: 760px; color: var(--gris); }
+    .texte-long p + p { margin-top: 1rem; }
+    .texte-long strong { color: var(--texte); }
+
+    /* ===== Cartes ===== */
+    .grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .carte {
+      background: var(--bg-2);
+      padding: 2rem;
+      border-radius: var(--rayon);
+      border-top: 3px solid var(--accent);
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+    .carte:hover {
+      transform: translateY(-6px);
+      background: var(--bg-3);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .carte .icone { font-size: 2rem; margin-bottom: 1rem; }
+    .carte h3 { margin-bottom: 0.6rem; font-size: 1.25rem; }
+    .carte p { color: var(--gris); }
+    .niveau-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #111;
+      background: var(--accent);
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+    .mise-en-avant {
+      margin-top: 2rem;
+      padding: 1.5rem 2rem;
+      border-left: 4px solid var(--accent);
+      background: var(--bg-2);
+      border-radius: var(--rayon);
+      font-size: 1.1rem;
+    }
+
+    /* ===== Liste à coches ===== */
+    .coches { list-style: none; margin-top: 1.2rem; display: grid; gap: 0.6rem; }
+    .coches li { color: var(--gris); padding-left: 1.8rem; position: relative; }
+    .coches li::before {
+      content: "✓";
+      position: absolute; left: 0; top: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* ===== Programme ===== */
+    .programme { background: var(--bg-2); }
+    .semaine {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .jour {
+      background: var(--bg);
+      border-radius: var(--rayon);
+      padding: 1.5rem;
+      border-left: 4px solid var(--accent);
+      transition: transform 0.3s;
+    }
+    .jour:hover { transform: translateX(4px); }
+    .jour .nom { font-weight: 800; font-size: 1.1rem; }
+    .jour .heure { color: var(--accent); font-weight: 700; margin: 0.3rem 0 0.6rem; }
+    .jour p { color: var(--gris); font-size: 0.95rem; }
+    .jour p.titre-seance { color: var(--texte); font-weight: 700; margin-bottom: 0.3rem; }
+
+    /* ===== Témoignage / bandeau ===== */
+    .bandeau {
+      background: linear-gradient(90deg, rgba(255,122,26,0.15), rgba(255,122,26,0.03));
+      border-left: 4px solid var(--accent);
+      border-radius: var(--rayon);
+      padding: 2rem;
+      font-size: 1.15rem;
+      color: var(--texte);
+      max-width: 820px;
+    }
+    .bandeau small { display: block; margin-top: 0.8rem; color: var(--gris); font-size: 0.9rem; }
+
+    /* ===== Agenda ===== */
+    .agenda { background: var(--bg-2); }
+    .filtres { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .filtres button {
+      background: none;
+      border: 1px solid #3a3a3a;
+      color: var(--texte);
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .filtres button:hover { border-color: var(--accent); }
+    .filtres button.actif { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 700; }
+    .evenements { display: grid; gap: 1rem; }
+    .evenement {
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      align-items: center;
+      gap: 1.2rem;
+      background: var(--bg);
+      padding: 1.2rem 1.5rem;
+      border-radius: var(--rayon);
+      border-left: 4px solid var(--accent);
+      transition: transform 0.3s;
+    }
+    .evenement:hover { transform: translateX(4px); }
+    .date {
+      text-align: center;
+      background: var(--accent);
+      color: #111;
+      border-radius: 8px;
+      padding: 0.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .date small { display: block; font-size: 0.72rem; text-transform: uppercase; }
+    .evenement h3 { font-size: 1.1rem; }
+    .evenement p { color: var(--gris); font-size: 0.95rem; }
+    .evenement-droite { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+    .type {
+      font-size: 0.8rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 20px;
+      padding: 0.2rem 0.7rem;
+      white-space: nowrap;
+    }
+    .ics {
+      background: none;
+      border: 0;
+      color: var(--gris);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .ics:hover { color: var(--texte); }
+    .vide { color: var(--gris); font-style: italic; }
+
+    /* ===== Galerie ===== */
+    .galerie {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-auto-rows: 240px;
+      gap: 1rem;
+    }
+    .galerie-item {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      border-radius: var(--rayon);
+      cursor: zoom-in;
+      background: var(--bg-3);
+    }
+    .galerie-item.grand { grid-column: span 2; grid-row: span 2; }
+    .galerie-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .galerie-item:hover img { transform: scale(1.06); }
+    .galerie-item figcaption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 2.5rem 0.9rem 0.8rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .galerie-item.manquante {
+      background: linear-gradient(135deg, #1c1c1c, #2e2e2e);
+      display: flex;
+      align-items: flex-end;
+    }
+    .galerie-item.manquante img { display: none; }
+
+    /* ===== Lightbox ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 2rem;
+    }
+    .lightbox.ouvert { display: flex; }
+    .lb-contenu { margin: 0; text-align: center; max-width: 1100px; width: 100%; }
+    .lb-contenu img { max-width: 100%; max-height: 78vh; margin: 0 auto; border-radius: 8px; }
+    .lb-contenu figcaption { margin-top: 0.8rem; color: #ddd; }
+    .lb-compteur {
+      position: fixed;
+      bottom: 1.2rem; left: 50%;
+      transform: translateX(-50%);
+      color: var(--gris);
+      font-size: 0.85rem;
+    }
+    .lb-fermer {
+      position: fixed;
+      top: 1rem; right: 1rem;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 0;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+    .lb-fermer:hover { background: var(--accent); color: #111; }
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 0;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lb-nav:hover { background: var(--accent); color: #111; }
+    .lb-prec { left: 1.2rem; }
+    .lb-suiv { right: 1.2rem; }
+
+    /* ===== FAQ ===== */
+    details {
+      background: var(--bg-2);
+      border-radius: var(--rayon);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { color: var(--gris); margin-top: 0.8rem; }
+
+    /* ===== Contact ===== */
+    .contact {
+      background:
+        linear-gradient(rgba(18,18,18,0.88), rgba(18,18,18,0.88)),
+        var(--contact-img) center/cover no-repeat,
+        var(--bg-2);
+      text-align: center;
+    }
+    .contact .titre-section p { margin-left: auto; margin-right: auto; }
+    .contact .actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .coordonnees { margin-top: 2rem; color: var(--gris); font-size: 0.95rem; }
+
+    footer {
+      padding: 2.5rem 5%;
+      text-align: center;
+      color: var(--gris);
+      font-size: 0.85rem;
+      border-top: 1px solid #2a2a2a;
+    }
+
+    /* ===== Bouton retour en haut ===== */
+    .haut {
+      position: fixed;
+      right: 1.2rem; bottom: 1.2rem;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #111;
+      border: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.2s;
+      z-index: 90;
+    }
+    .haut.visible { opacity: 1; pointer-events: auto; }
+    .haut:hover { transform: translateY(-3px); }
+
+    /* ===== Apparition au défilement ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 720px) {
+      .burger { display: block; }
+      header nav {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(18,18,18,0.97);
+        padding: 1rem 5%;
+      }
+      header nav.ouverte { display: flex; }
+      header nav a { padding: 0.8rem 0; border-bottom: 1px solid #2a2a2a; }
+      .evenement { grid-template-columns: 70px 1fr; }
+      .evenement-droite { grid-column: 2; flex-direction: row; justify-content: space-between; align-items: center; }
+      .lb-nav { width: 42px; height: 42px; font-size: 1.3rem; }
+      /* Compte à rebours : les 4 unités restent sur une seule ligne */
+      .compte-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+      .unite { min-width: 0; padding: 0.7rem 0.3rem; }
+      .unite strong { font-size: 1.5rem; }
+      .unite span { font-size: 0.65rem; }
+      /* Galerie : une colonne sur mobile */
+      .galerie { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+      .galerie-item.grand { grid-column: auto; grid-row: auto; }
+      /* Sur mobile, la vidéo est masquée : l'image fixe s'affiche */
+      .hero .hero-video { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .mot { opacity: 1; transform: none; }
+      .hero .hero-video { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progres" id="progres"></div>
+
+  <header id="entete">
+    <a class="logo" href="#accueil">
+      <img src="images/logo.jpg" alt="Logo Sport Nature Haute Lozère" onerror="this.remove()">
+      SNHL<span>.</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
+    <nav id="menu">
+      <a href="#club">Le club</a>
+      <a href="#programme">Entraînements</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#galerie">Photos</a>
+      <a href="#faq">Questions</a>
+      <a href="#contact">Venir essayer</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero" id="accueil">
+    <video class="hero-video" autoplay muted loop playsinline poster="images/hero-poster.jpg" aria-hidden="true">
+      <source src="videos/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-voile"></div>
+
+    <div class="contenu-hero">
+      <p class="etiquette sur-titre">Club de course à pied et trail · Saint-Chély-d'Apcher</p>
+      <h1>
+        <span class="mot" style="--i:0">Courir</span>
+        <span class="mot" style="--i:1">la</span>
+        <span class="mot" style="--i:2">Lozère,</span><br>
+        <span class="mot degrade" style="--i:3">ensemble.</span>
+      </h1>
+      <p class="intro">Depuis 15 ans, nous courons ensemble sur les chemins de Saint-Chély-d'Apcher. Chez nous, les plus rapides attendent les plus lents, et chacun trouve son allure, qu'il reprenne la course ou prépare son premier trail.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Essayer gratuitement</a>
+        <a class="btn btn-secondaire" href="#programme">Voir les entraînements</a>
+      </div>
+
+      <div class="compte" id="compte" hidden>
+        <p class="compte-titre">Prochain rendez-vous dans</p>
+        <div class="compte-grille">
+          <div class="unite"><strong id="c-j">0</strong><span>jours</span></div>
+          <div class="unite"><strong id="c-h">00</strong><span>heures</span></div>
+          <div class="unite"><strong id="c-m">00</strong><span>min</span></div>
+          <div class="unite"><strong id="c-s">00</strong><span>sec</span></div>
+        </div>
+        <p class="compte-prochain" id="compte-prochain"></p>
+      </div>
+    </div>
+
+    <span class="defile-indice">↓ Découvrir</span>
+  </div>
+
+  <!-- ===== CHIFFRES (masqué si STATS est vide) ===== -->
+  <div class="chiffres reveal" id="chiffres" hidden></div>
+
+  <!-- ===== CLUB ===== -->
+  <section id="club">
+    <div class="titre-section reveal">
+      <p class="etiquette">Qui sommes-nous</p>
+      <h2>Un club de course à pied où personne ne court seul</h2>
+      <p>Sport Nature Haute Lozère réunit une quatre-vingtaine d'adhérents autour d'une idée simple : la course à pied se partage. Sur les routes, les chemins et les sentiers de Saint-Chély-d'Apcher, chacun trouve son rythme.</p>
+    </div>
+
+    <div class="texte-long reveal">
+      <p>Le club existe depuis 15 ans. Il est né du désir de courir à plusieurs, dans un environnement où la nature est présente à chaque sortie. Au fil des saisons, il a accueilli des coureurs de tous horizons : des personnes qui reprennent après une longue pause, des débutants qui veulent enfin tenir 30 minutes sans s'arrêter, des habitués de la route qui découvrent le trail, et des compétiteurs qui préparent un objectif précis.</p>
+      <p>Ce qui nous réunit, c'est une règle de vie plutôt qu'un règlement : <strong>les plus rapides attendent les plus lents</strong>. Personne n'est lâché en route. Quand le groupe se scinde, on se retrouve au prochain carrefour. Quand quelqu'un doute, les autres l'encouragent. C'est cette solidarité qui fait la force du club, et qui explique que beaucoup de nos membres restent des années.</p>
+    </div>
+
+    <div class="grille" style="margin-top: 3rem;">
+      <div class="carte reveal">
+        <div class="icone">🏃</div>
+        <h3>Des entraînements structurés</h3>
+        <p>Allures spécifiques le mardi sur piste, footing le jeudi, renforcement le samedi : une progression semaine après semaine, sans se fixer de pression.</p>
+      </div>
+      <div class="carte reveal">
+        <div class="icone">🌄</div>
+        <h3>La Lozère à pied</h3>
+        <p>Chaque dimanche, une sortie longue sur des parcours qui changent autour de Saint-Chély. Des chemins que vous ne connaissiez pas, un paysage différent à chaque fois.</p>
+      </div>
+      <div class="carte reveal">
+        <div class="icone">🎯</div>
+        <h3>Préparer sa course</h3>
+        <p>Votre premier trail ou un 10 km en vue ? Nous construisons votre préparation avec vous, étape par étape, en tenant compte de votre emploi du temps et de vos blessures passées.</p>
+      </div>
+      <div class="carte reveal">
+        <div class="icone">🤝</div>
+        <h3>Un groupe solidaire</h3>
+        <p>On court ensemble, on s'encourage, on partage un café après la sortie. Une communauté qui vous attend, quel que soit votre niveau.</p>
+      </div>
+    </div>
+
+    <p class="mise-en-avant reveal">Envie d'essayer ? Vos <strong>deux premières séances sont offertes</strong>. Venez simplement avec de bonnes chaussures et de l'eau.</p>
+  </section>
+
+  <!-- ===== POURQUOI NOUS REJOINDRE ===== -->
+  <section class="niveaux">
+    <div class="titre-section reveal">
+      <p class="etiquette">Pourquoi nous rejoindre</p>
+      <h2>Courir mieux, et courir plus longtemps</h2>
+      <p>Courir seul finit souvent par lasser. Dans un groupe, on se tient à ses engagements, on découvre des parcours et on progresse sans s'en rendre compte.</p>
+    </div>
+    <div class="grille">
+      <div class="carte reveal">
+        <span class="niveau-tag">Régularité</span>
+        <h3>Des rendez-vous qui tiennent</h3>
+        <p>Trois créneaux fixes par semaine plus la sortie du dimanche. Il est facile de prendre l'habitude, et plus difficile de sauter une séance quand d'autres vous attendent.</p>
+      </div>
+      <div class="carte reveal">
+        <span class="niveau-tag">Progression</span>
+        <h3>Un plan adapté à chacun</h3>
+        <p>Vitesse, endurance ou dénivelé : chaque séance a un objectif clair, et l'allure de chacun reste respectée. Pas de comparaison, seulement votre progression.</p>
+      </div>
+      <div class="carte reveal">
+        <span class="niveau-tag">Nature</span>
+        <h3>Le terrain comme terrain de jeu</h3>
+        <p>Le trail, les crêtes, les forêts et les chemins de pierre font partie de notre quotidien. Un environnement qui rend chaque sortie différente, même sur un parcours connu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROGRAMME ===== -->
+  <section id="programme" class="programme">
+    <div class="titre-section reveal">
+      <p class="etiquette">Programme hebdomadaire</p>
+      <h2>Quatre rendez-vous par semaine pour courir mieux</h2>
+      <p>Les horaires sont fixes. Les lieux, les parcours et les sorties exceptionnelles sont publiés dans l'agenda ci-dessous.</p>
+    </div>
+    <div class="semaine reveal">
+      <div class="jour">
+        <div class="nom">Mardi</div>
+        <div class="heure">18h30</div>
+        <p class="titre-seance">Entraînement sur piste</p>
+        <p>Séance d'allures spécifiques au stade municipal, pour gagner en vitesse et en régularité.</p>
+      </div>
+      <div class="jour">
+        <div class="nom">Jeudi</div>
+        <div class="heure">18h30</div>
+        <p class="titre-seance">Footing</p>
+        <p>Une sortie conviviale à allure confortable, accessible à tous les niveaux.</p>
+      </div>
+      <div class="jour">
+        <div class="nom">Samedi</div>
+        <div class="heure">9h00</div>
+        <p class="titre-seance">Renforcement musculaire</p>
+        <p>Gainage et renforcement pour tenir sur les sentiers et limiter les blessures.</p>
+      </div>
+      <div class="jour">
+        <div class="nom">Dimanche</div>
+        <div class="heure">9h30</div>
+        <p class="titre-seance">Sortie longue</p>
+        <p>Allure libre sur des parcours nature autour de Saint-Chély-d'Apcher. Le rendez-vous de la semaine pour les coureurs qui aiment prendre leur temps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NIVEAUX ===== -->
+  <section class="niveaux">
+    <div class="titre-section reveal">
+      <p class="etiquette">Pour qui ?</p>
+      <h2>Débutant, reprise ou coureur confirmé : une seule équipe</h2>
+      <p>Pas de groupes séparés. On part ensemble, et c'est l'allure qui s'adapte à chacun.</p>
+    </div>
+    <div class="grille">
+      <div class="carte reveal">
+        <span class="niveau-tag">Débutant</span>
+        <h3>Je reprends ou je débute</h3>
+        <p>Alternance de marche et de course, progression douce et conseils pour démarrer sans vous blesser. Vous n'avez pas besoin d'être en forme pour venir.</p>
+      </div>
+      <div class="carte reveal">
+        <span class="niveau-tag">Régulier</span>
+        <h3>Je cours déjà</h3>
+        <p>Gagnez en endurance, en vitesse et en dénivelé, au sein d'un groupe qui vous tire vers le haut sans vous mettre la pression.</p>
+      </div>
+      <div class="carte reveal">
+        <span class="niveau-tag">Confirmé</span>
+        <h3>Je prépare une course</h3>
+        <p>Plan d'entraînement pour le trail et les longues distances, avec des conseils personnalisés et des sorties de préparation en groupe.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TARIFS ===== -->
+  <section id="tarifs" class="programme">
+    <div class="titre-section reveal">
+      <p class="etiquette">Adhésion</p>
+      <h2>40 € par an, et deux séances d'essai offertes</h2>
+      <p>Une cotisation simple pour courir toute l'année avec le club. Testez d'abord deux séances gratuitement, sans engagement, avant de décider.</p>
+    </div>
+    <div class="grille reveal">
+      <div class="carte">
+        <h3>Ce que comprend l'adhésion</h3>
+        <ul class="coches">
+          <li>Accès à tous les entraînements de la semaine</li>
+          <li>Sorties longues du dimanche sur les parcours du club</li>
+          <li>Accès à l'agenda des sorties et courses</li>
+          <li>Un groupe pour vous accompagner dès la première séance</li>
+        </ul>
+      </div>
+      <div class="carte">
+        <h3>Pour bien commencer</h3>
+        <ul class="coches">
+          <li>Deux séances d'essai gratuites, sans inscription</li>
+          <li>Pas de certificat ni de licence obligatoire pour venir essayer</li>
+          <li>Vous pouvez venir directement au rendez-vous</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AGENDA ===== -->
+  <section id="agenda" class="agenda">
+    <div class="titre-section reveal">
+      <p class="etiquette">Agenda</p>
+      <h2>Prochaines sorties, courses et rendez-vous</h2>
+      <p>Sorties nature, séances spéciales et courses de la saison. Ajoutez chaque date à votre agenda en un clic. Les événements passés disparaissent automatiquement.</p>
+    </div>
+    <div class="filtres reveal" id="filtres">
+      <button class="actif" data-filtre="Tous">Tous</button>
+      <button data-filtre="Entraînement">Entraînements</button>
+      <button data-filtre="Sortie">Sorties</button>
+      <button data-filtre="Course">Courses</button>
+    </div>
+    <div class="evenements reveal" id="liste-evenements">
+      <p class="vide">Chargement de l'agenda…</p>
+    </div>
+  </section>
+
+  <!-- ===== GALERIE ===== -->
+  <section id="galerie">
+    <div class="titre-section reveal">
+      <p class="etiquette">Photos</p>
+      <h2>Le club en images</h2>
+      <p>Sentiers, crêtes, arrivées et séances au stade : un aperçu de nos sorties en Lozère. Cliquez sur une photo pour l'agrandir.</p>
+    </div>
+    <div class="filtres reveal" id="galerie-filtres">
+      <button class="actif" data-galerie="Tous">Toutes</button>
+      <button data-galerie="Trail">Trail</button>
+      <button data-galerie="Montagne">Montagne</button>
+      <button data-galerie="Groupe">Groupe</button>
+      <button data-galerie="Stade">Stade</button>
+    </div>
+    <div class="galerie reveal" id="galerie-grille"></div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq">
+    <div class="titre-section reveal">
+      <p class="etiquette">Questions fréquentes</p>
+      <h2>Tout savoir avant votre première séance</h2>
+      <p>Vous hésitez encore ? Voici les réponses aux questions les plus souvent posées par les personnes qui découvrent le club.</p>
+    </div>
+    <div class="reveal">
+      <details>
+        <summary>Faut-il être licencié pour venir courir ?</summary>
+        <p>Non. Le club est ouvert à tous, sans licence ni objectif de compétition. Venez simplement courir avec nous.</p>
+      </details>
+      <details>
+        <summary>Je n'ai jamais couru, puis-je venir ?</summary>
+        <p>Oui. Le groupe avance à votre rythme, en alternant marche et course si besoin. Beaucoup de nos membres ont commencé ainsi.</p>
+      </details>
+      <details>
+        <summary>Combien coûte l'adhésion ?</summary>
+        <p>40 € par an. Vous pouvez d'abord essayer deux séances gratuitement avant de décider.</p>
+      </details>
+      <details>
+        <summary>Faut-il s'inscrire à l'avance ?</summary>
+        <p>Non. Pour une première séance, présentez-vous directement au rendez-vous indiqué dans le programme.</p>
+      </details>
+      <details>
+        <summary>Quel matériel prévoir pour courir avec le club ?</summary>
+        <p>Des chaussures de running ou de trail, une tenue adaptée à la météo et de l'eau. Pour les sorties longues du dimanche, prévoyez aussi un petit sac avec une réserve d'eau et une couche chaude.</p>
+      </details>
+      <details>
+        <summary>Où se déroulent les entraînements ?</summary>
+        <p>Les séances du mardi et les sorties du dimanche partent de Saint-Chély-d'Apcher. Les parcours changent selon les semaines et sont annoncés dans l'agenda.</p>
+      </details>
+      <details>
+        <summary>Le club convient-il à la course en montagne ?</summary>
+        <p>Oui. Nos sorties nature se font sur des chemins et des sentiers de la région. Les sorties sont adaptées à votre niveau, et le groupe ne laisse personne seul sur le parcours.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="contact">
+    <div class="titre-section reveal">
+      <p class="etiquette">Passez à l'action</p>
+      <h2>Venez courir avec nous, c'est gratuit pour commencer</h2>
+      <p>Deux séances d'essai offertes, sans inscription. Écrivez-nous pour une question, ou présentez-vous directement au prochain rendez-vous avec de bonnes chaussures et de l'eau.</p>
+    </div>
+    <div class="actions reveal">
+      <a class="btn" href="mailto:contact@exemple.fr?subject=Je%20veux%20venir%20essayer">Écrire au club</a>
+      <a class="btn btn-secondaire" href="tel:+33000000000">Appeler</a>
+    </div>
+    <p class="coordonnees reveal">
+      Saint-Chély-d'Apcher, Lozère<br>
+      <!-- À REMPLACER : adresse e-mail et téléphone réels -->
+    </p>
+  </section>
+
+  <footer>
+    <p>© <span id="annee"></span> Sport Nature Haute Lozère · Club de course à pied et trail · Saint-Chély-d'Apcher</p>
+  </footer>
+
+  <button class="haut" id="haut" aria-label="Retour en haut">↑</button>
+
+  <!-- ===== Lightbox ===== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-fermer" data-action="fermer" aria-label="Fermer">×</button>
+    <button class="lb-nav lb-prec" data-action="prec" aria-label="Photo précédente">‹</button>
+    <figure class="lb-contenu">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lb-legende"></figcaption>
+    </figure>
+    <button class="lb-nav lb-suiv" data-action="suiv" aria-label="Photo suivante">›</button>
+    <span class="lb-compteur" id="lb-compteur"></span>
+  </div>
+
+  <script>
+    // ====== IMAGES : collez vos liens ou "images/mon-fichier.jpg" ======
+    const IMAGES = {
+      hero: "https://picsum.photos/id/10/1920/1080",
+      contact: "https://picsum.photos/id/28/1920/1080"
+    };
+
+    // ====== CHIFFRES DU CLUB ======
+    // Pour masquer la section, mettez STATS = [];
+    const STATS = [
+      { valeur: 15, suffixe: " ans", label: "d'existence" },
+      { valeur: 80, suffixe: "", label: "adhérents passionnés" }
+    ];
+
+    // ====== AGENDA DE SECOURS ======
+    // Utilisé uniquement si evenements.json est introuvable (ex. ouverture directe du fichier).
+    const EVENEMENTS_SECOURS = [
+      {
+        date: "2026-12-01",
+        heure: "18:30",
+        titre: "Entraînement",
+        lieu: "Stade municipal",
+        type: "Entraînement",
+        description: "Séance d'allures spécifiques. Ouvert à tous."
+      }
+    ];
+
+    // ====== GALERIE : photos libres de droit (Wikimedia Commons) ======
+    // ATTENTION : noms de fichiers à vérifier un par un sur leur page Wikimedia
+    // (licence, auteur et contenu). Remplacez ceux qui ne fonctionnent pas.
+    // categorie : "Trail", "Montagne", "Groupe" ou "Stade"
+    const PHOTOS = [
+      { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Trail_runner_at_the_Ullswater_Trail_Race_2011.jpg?width=1200", categorie: "Trail", legende: "Sur les sentiers", alt: "Coureur de trail au bord d'un lac" },
+      { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Mountain_Runner_on_Becca_d%27Aver.jpg?width=1200", categorie: "Montagne", legende: "Entre les montagnes", alt: "Coureur en montagne" },
+      { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Tomas_Petrecek_-_Running_-_Jeseniky_mountains_2017.jpg?width=1200", categorie: "Montagne", legende: "Sous les crêtes", alt: "Coureur sur un sentier de montagne" },
+      { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Routeburn_Classic_2013_finish_line.jpg?width=1200", categorie: "Groupe", legende: "Ensemble jusqu'à l'arrivée", alt: "Coureurs à l'arrivée d'une course" },
+      { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Heat_1_of_the_Womens_100m_Semi-Final.jpg?width=1200", categorie: "Stade", legende: "Séance d'allures au stade", alt: "Coureuses sur une piste d'athlétisme" }
+    ];
+
+    // ---------- Images ----------
+    document.documentElement.style.setProperty("--hero-img", `url('${IMAGES.hero}')`);
+    document.documentElement.style.setProperty("--contact-img", `url('${IMAGES.contact}')`);
+
+    // ---------- Chiffres ----------
+    const zoneChiffres = document.getElementById("chiffres");
+    if (STATS.length > 0) {
+      zoneChiffres.hidden = false;
+      zoneChiffres.innerHTML = STATS.map(s =>
+        `<div class="chiffre"><strong data-valeur="${s.valeur}" data-suffixe="${s.suffixe || ""}">0</strong><span>${s.label}</span></div>`
+      ).join("");
+      zoneChiffres.querySelectorAll("strong").forEach(el => {
+        const cible = Number(el.dataset.valeur);
+        const debut = performance.now();
+        const duree = 1600;
+        function anime(t) {
+          const p = Math.min((t - debut) / duree, 1);
+          el.textContent = Math.round(cible * (1 - Math.pow(1 - p, 3))) + el.dataset.suffixe;
+          if (p < 1) requestAnimationFrame(anime);
+        }
+        requestAnimationFrame(anime);
+      });
+    }
+
+    // ---------- Dates ----------
+    const mois = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+    const jours = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+
+    let evenements = [];
+    let filtreActif = "Tous";
+
+    // Charge evenements.json ; en cas d'échec, utilise l'agenda de secours
+    async function chargerEvenements() {
+      try {
+        const reponse = await fetch("evenements.json", { cache: "no-store" });
+        if (!reponse.ok) throw new Error("introuvable");
+        const donnees = await reponse.json();
+        return donnees.evenements || [];
+      } catch (erreur) {
+        return EVENEMENTS_SECOURS;
+      }
+    }
+
+
+    function aVenir() {
+      const maintenant = new Date();
+      return evenements
+        .map((e, id) => {
+          const [h, m] = e.heure.split(":").map(Number);
+          const debut = new Date(e.date + "T00:00:00");
+          debut.setHours(h, m, 0, 0);
+          return { ...e, id, debut };
+        })
+        .filter(e => e.debut >= maintenant)
+        .sort((a, b) => a.debut - b.debut);
+    }
+
+    // ---------- Compte à rebours ----------
+    const compte = document.getElementById("compte");
+    function majCompte() {
+      const prochain = aVenir()[0];
+      if (!prochain) { compte.hidden = true; return; }
+      compte.hidden = false;
+      const diff = prochain.debut - new Date();
+      const j = Math.floor(diff / 864e5);
+      const h = Math.floor(diff % 864e5 / 36e5);
+      const m = Math.floor(diff % 36e5 / 6e4);
+      const s = Math.floor(diff % 6e4 / 1e3);
+      document.getElementById("c-j").textContent = j;
+      document.getElementById("c-h").textContent = String(h).padStart(2, "0");
+      document.getElementById("c-m").textContent = String(m).padStart(2, "0");
+      document.getElementById("c-s").textContent = String(s).padStart(2, "0");
+      document.getElementById("compte-prochain").textContent =
+        `${prochain.titre} · ${prochain.heure.replace(":", "h")} · ${prochain.lieu}`;
+    }
+
+    // ---------- Agenda ----------
+    const conteneur = document.getElementById("liste-evenements");
+
+    function afficherAgenda() {
+      const liste = aVenir().filter(e => filtreActif === "Tous" || e.type === filtreActif);
+      if (liste.length === 0) {
+        conteneur.innerHTML = '<p class="vide">Aucun événement pour le moment. Revenez bientôt !</p>';
+        return;
+      }
+      conteneur.innerHTML = liste.map(e => `
+        <div class="evenement">
+          <div class="date">
+            <small>${jours[e.debut.getDay()]}</small>
+            ${e.debut.getDate()}
+            <small>${mois[e.debut.getMonth()]}</small>
+          </div>
+          <div>
+            <h3>${e.titre} · ${e.heure.replace(":", "h")}</h3>
+            <p>${e.lieu} — ${e.description}</p>
+          </div>
+          <div class="evenement-droite">
+            <span class="type">${e.type}</span>
+            <button class="ics" data-id="${e.id}">Ajouter à mon agenda</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("filtres").addEventListener("click", e => {
+      const bouton = e.target.closest("button[data-filtre]");
+      if (!bouton) return;
+      filtreActif = bouton.dataset.filtre;
+      document.querySelectorAll("#filtres button").forEach(b => b.classList.toggle("actif", b === bouton));
+      afficherAgenda();
+    });
+
+    conteneur.addEventListener("click", e => {
+      const bouton = e.target.closest(".ics");
+      if (!bouton) return;
+      telechargerIcs(evenements[Number(bouton.dataset.id)]);
+    });
+
+    function telechargerIcs(e) {
+      const [h, m] = e.heure.split(":").map(Number);
+      const debut = new Date(e.date + "T00:00:00");
+      debut.setHours(h, m, 0, 0);
+      const fin = new Date(debut.getTime() + 90 * 60000);
+      const fmt = d => d.getFullYear()
+        + String(d.getMonth() + 1).padStart(2, "0")
+        + String(d.getDate()).padStart(2, "0") + "T"
+        + String(d.getHours()).padStart(2, "0")
+        + String(d.getMinutes()).padStart(2, "0") + "00";
+      const contenu = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SNHL//FR",
+        "BEGIN:VEVENT",
+        `UID:${e.date}-${e.heure.replace(":", "")}@snhl`,
+        `DTSTAMP:${fmt(new Date())}`,
+        `DTSTART:${fmt(debut)}`,
+        `DTEND:${fmt(fin)}`,
+        `SUMMARY:${e.titre} - Sport Nature Haute Lozère`,
+        `LOCATION:${e.lieu}`,
+        `DESCRIPTION:${e.description}`,
+        "END:VEVENT", "END:VCALENDAR"
+      ].join("\r\n");
+      const url = URL.createObjectURL(new Blob([contenu], { type: "text/calendar;charset=utf-8" }));
+      const lien = document.createElement("a");
+      lien.href = url;
+      lien.download = "evenement-snhl.ics";
+      lien.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ---------- Menu mobile ----------
+    const burger = document.getElementById("burger");
+    const menu = document.getElementById("menu");
+    burger.addEventListener("click", () => menu.classList.toggle("ouverte"));
+    menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("ouverte")));
+
+    // ---------- Header, barre de progression, bouton retour ----------
+    const entete = document.getElementById("entete");
+    const progres = document.getElementById("progres");
+    const boutonHaut = document.getElementById("haut");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      const hauteur = document.documentElement.scrollHeight - window.innerHeight;
+      entete.classList.toggle("defile", y > 60);
+      progres.style.transform = `scaleX(${hauteur > 0 ? y / hauteur : 0})`;
+      boutonHaut.classList.toggle("visible", y > 600);
+    }, { passive: true });
+    boutonHaut.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // ---------- Apparition au défilement ----------
+    const observateur = new IntersectionObserver(entrees => {
+      entrees.forEach(entree => {
+        if (entree.isIntersecting) {
+          entree.target.classList.add("visible");
+          observateur.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observateur.observe(el));
+
+    // ---------- Galerie ----------
+    const galerieGrille = document.getElementById("galerie-grille");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lbLegende = document.getElementById("lb-legende");
+    const lbCompteur = document.getElementById("lb-compteur");
+    let filtreGalerie = "Tous";
+    let visibles = [];
+    let indexLb = 0;
+
+    function rendreGalerie() {
+      visibles = PHOTOS.filter(p => filtreGalerie === "Tous" || p.categorie === filtreGalerie);
+      galerieGrille.innerHTML = visibles.map((p, i) => `
+        <figure class="galerie-item${filtreGalerie === "Tous" && i === 0 ? " grand" : ""}" data-i="${i}">
+          <img src="${p.src}" alt="${p.alt}" loading="lazy"
+               onerror="this.closest('figure').classList.add('manquante')">
+          <figcaption>${p.legende}</figcaption>
+        </figure>`).join("");
+    }
+
+    document.getElementById("galerie-filtres").addEventListener("click", e => {
+      const bouton = e.target.closest("button[data-galerie]");
+      if (!bouton) return;
+      filtreGalerie = bouton.dataset.galerie;
+      document.querySelectorAll("#galerie-filtres button").forEach(b => b.classList.toggle("actif", b === bouton));
+      rendreGalerie();
+    });
+
+    galerieGrille.addEventListener("click", e => {
+      const photo = e.target.closest(".galerie-item");
+      if (!photo) return;
+      afficherPhoto(Number(photo.dataset.i));
+      lightbox.classList.add("ouvert");
+    });
+
+    function afficherPhoto(i) {
+      indexLb = (i + visibles.length) % visibles.length;
+      const p = visibles[indexLb];
+      lightboxImg.src = p.src;
+      lightboxImg.alt = p.alt;
+      lbLegende.textContent = p.legende;
+      lbCompteur.textContent = `${indexLb + 1} / ${visibles.length}`;
+    }
+
+    lightbox.addEventListener("click", e => {
+      const action = e.target.closest("[data-action]")?.dataset.action;
+      if (action === "prec") afficherPhoto(indexLb - 1);
+      else if (action === "suiv") afficherPhoto(indexLb + 1);
+      else if (action === "fermer" || e.target === lightbox || e.target.classList.contains("lb-contenu")) {
+        lightbox.classList.remove("ouvert");
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (!lightbox.classList.contains("ouvert")) return;
+      if (e.key === "Escape") lightbox.classList.remove("ouvert");
+      if (e.key === "ArrowLeft") afficherPhoto(indexLb - 1);
+      if (e.key === "ArrowRight") afficherPhoto(indexLb + 1);
+    });
+
+    // Glisser le doigt pour changer de photo sur mobile
+    let xDebut = null;
+    lightbox.addEventListener("touchstart", e => { xDebut = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener("touchend", e => {
+      if (xDebut === null) return;
+      const dx = e.changedTouches[0].clientX - xDebut;
+      if (Math.abs(dx) > 50) afficherPhoto(indexLb + (dx < 0 ? 1 : -1));
+      xDebut = null;
+    });
+
+    rendreGalerie();
+
+    document.getElementById("annee").textContent = new Date().getFullYear();
+
+    // ---------- Démarrage ----------
+    chargerEvenements().then(donnees => {
+      evenements = donnees;
+      majCompte();
+      setInterval(majCompte, 1000);
+      afficherAgenda();
+      setInterval(afficherAgenda, 60000);
+    });
+  </script>
+
+</body>
+</html>
