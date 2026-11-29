@@ -603,3 +603,10 @@ footer {
   .mot { opacity: 1; transform: none; }
   .hero .hero-video { display: none; }
 }
+.carte.avec-photo {
+  background-image:
+    linear-gradient(rgba(18, 18, 18, 0.82), rgba(18, 18, 18, 0.94)),
+    var(--photo);
+  background-size: cover;
+  background-position: center;
+}
