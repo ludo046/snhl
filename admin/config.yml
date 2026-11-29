@@ -6,22 +6,21 @@ backend:
 media_folder: "images"
 public_folder: "/images"
 
-media_library:
-  name: default
-
 collections:
   - name: "evenements"
     label: "Agenda"
-    file: "evenements.json"
-    format: "json"
-    fields:
-      - label: "Événements"
-        name: "evenements"
-        widget: "list"
+    files:
+      - name: "evenements"
+        label: "Événements"
+        file: "evenements.json"
         fields:
-          - { label: "Titre", name: "titre", widget: "string" }
-          - { label: "Date (AAAA-MM-JJ)", name: "date", widget: "string" }
-          - { label: "Heure", name: "heure", widget: "string", required: false }
-          - { label: "Lieu", name: "lieu", widget: "string", required: false }
-          - { label: "Catégorie", name: "categorie", widget: "select", options: ["Trail", "Montagne", "Groupe", "Stade"] }
-          - { label: "Description", name: "description", widget: "text", required: false }
+          - label: "Liste des événements"
+            name: "evenements"
+            widget: "list"
+            fields:
+              - { label: "Titre", name: "titre", widget: "string" }
+              - { label: "Date (AAAA-MM-JJ)", name: "date", widget: "string" }
+              - { label: "Heure", name: "heure", widget: "string", required: false }
+              - { label: "Lieu", name: "lieu", widget: "string", required: false }
+              - { label: "Catégorie", name: "categorie", widget: "select", options: ["Trail", "Montagne", "Groupe", "Stade"] }
+              - { label: "Description", name: "description", widget: "text", required: false }
