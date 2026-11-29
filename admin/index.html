@@ -1,11 +1,173 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="robots" content="noindex">
-  <title>Administration · SNHL</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administration SNHL</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#121212;color:#eee;margin:0;padding:20px;}
+h1,h2{color:#ff7a1a;}
+input,select,textarea{font:inherit;padding:8px;margin:4px 0 10px;width:100%;box-sizing:border-box;background:#1e1e1e;color:#eee;border:1px solid #333;border-radius:6px;}
+button{font:inherit;background:#ff7a1a;color:#121212;border:none;font-weight:bold;cursor:pointer;padding:8px 14px;margin:4px 6px 4px 0;border-radius:6px;}
+button.danger{background:#b00020;color:#fff;}
+.card{background:#1e1e1e;border-radius:8px;padding:12px;margin:10px 0;}
+.hidden{display:none;}
+.msg{color:#ff7a1a;min-height:1.2em;}
+form{max-width:520px;}
+label{display:block;}
+</style>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.11.0/dist/decap-cms.js"></script>
+<h1>Administration SNHL</h1>
+
+<div id="connexion" class="hidden">
+  <form id="form-connexion">
+    <label>E-mail<input type="email" id="email" required></label>
+    <label>Mot de passe<input type="password" id="mdp" required></label>
+    <button type="submit">Se connecter</button>
+  </form>
+</div>
+
+<div id="admin" class="hidden">
+  <button id="deconnexion">Se déconnecter</button>
+  <h2>Ajouter ou modifier un événement</h2>
+  <form id="form-evt">
+    <input type="hidden" id="evt-id">
+    <label>Titre<input id="titre" required></label>
+    <label>Date<input type="date" id="date" required></label>
+    <label>Heure<input id="heure" placeholder="18:30"></label>
+    <label>Lieu<input id="lieu"></label>
+    <label>Catégorie
+      <select id="categorie">
+        <option>Trail</option><option>Montagne</option><option>Groupe</option><option>Stade</option>
+      </select>
+    </label>
+    <label>Description<textarea id="description" rows="3"></textarea></label>
+    <button type="submit">Enregistrer</button>
+    <button type="button" id="annuler">Annuler</button>
+  </form>
+  <p class="msg" id="msg"></p>
+  <h2>Événements</h2>
+  <div id="liste"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb = supabase.createClient(
+  'https://enlqvkhxwsefufkufzhq.supabase.co',
+  'sb_publishable_wJtsIzIc-6cKxyGrcKyEFg_sUMNkh5N'
+);
+
+const $ = id => document.getElementById(id);
+let evenements = [];
+
+function afficherMsg(texte) { $('msg').textContent = texte; }
+
+async function init() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) {
+    $('connexion').classList.add('hidden');
+    $('admin').classList.remove('hidden');
+    charger();
+  } else {
+    $('admin').classList.add('hidden');
+    $('connexion').classList.remove('hidden');
+  }
+}
+
+$('form-connexion').addEventListener('submit', async e => {
+  e.preventDefault();
+  const { error } = await sb.auth.signInWithPassword({
+    email: $('email').value.trim(),
+    password: $('mdp').value
+  });
+  if (error) { alert('Connexion impossible : ' + error.message); return; }
+  init();
+});
+
+$('deconnexion').addEventListener('click', async () => {
+  await sb.auth.signOut();
+  init();
+});
+
+async function charger() {
+  const { data, error } = await sb.from('evenements').select('*').order('date', { ascending: true });
+  if (error) { afficherMsg('Erreur de lecture : ' + error.message); return; }
+  evenements = data;
+  afficher();
+}
+
+function afficher() {
+  const liste = $('liste');
+  liste.innerHTML = '';
+  if (!evenements.length) { liste.textContent = 'Aucun événement.'; return; }
+  evenements.forEach(ev => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    const titre = document.createElement('strong');
+    titre.textContent = ev.date + ' — ' + ev.titre + ' (' + (ev.categorie || '') + ')';
+    const edit = document.createElement('button');
+    edit.textContent = 'Modifier';
+    edit.onclick = () => remplir(ev);
+    const del = document.createElement('button');
+    del.textContent = 'Supprimer';
+    del.className = 'danger';
+    del.onclick = () => supprimer(ev.id);
+    div.append(titre, document.createElement('br'), edit, del);
+    liste.appendChild(div);
+  });
+}
+
+function remplir(ev) {
+  $('evt-id').value = ev.id;
+  $('titre').value = ev.titre;
+  $('date').value = ev.date;
+  $('heure').value = ev.heure || '';
+  $('lieu').value = ev.lieu || '';
+  $('categorie').value = ev.categorie || 'Trail';
+  $('description').value = ev.description || '';
+  afficherMsg('Modification de : ' + ev.titre);
+  window.scrollTo(0, 0);
+}
+
+function reset() {
+  $('form-evt').reset();
+  $('evt-id').value = '';
+  afficherMsg('');
+}
+
+$('form-evt').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('evt-id').value;
+  const donnees = {
+    titre: $('titre').value.trim(),
+    date: $('date').value,
+    heure: $('heure').value.trim() || null,
+    lieu: $('lieu').value.trim() || null,
+    categorie: $('categorie').value,
+    description: $('description').value.trim() || null
+  };
+  const requete = id
+    ? sb.from('evenements').update(donnees).eq('id', id)
+    : sb.from('evenements').insert(donnees);
+  const { error } = await requete;
+  if (error) { afficherMsg('Erreur : ' + error.message); return; }
+  reset();
+  afficherMsg('Enregistré.');
+  charger();
+});
+
+async function supprimer(id) {
+  if (!confirm('Supprimer cet événement ?')) return;
+  const { error } = await sb.from('evenements').delete().eq('id', id);
+  if (error) { afficherMsg('Erreur : ' + error.message); return; }
+  afficherMsg('Supprimé.');
+  charger();
+}
+
+$('annuler').addEventListener('click', reset);
+init();
+</script>
 </body>
 </html>
