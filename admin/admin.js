@@ -145,7 +145,7 @@ function ouvrirFormulaire(ev = null) {
   $("#f-titre").value = ev?.titre || "";
   $("#f-date").value = ev?.date || "";
   $("#f-heure").value = heureCourte(ev?.heure) || "18:30";
-  $("#f-categorie").value = ev?.categorie || "Stade";
+  $("#f-categorie").value = ev?.categorie || "Piste";
   $("#f-lieu").value = ev?.lieu || "";
   $("#f-description").value = ev?.description || "";
   ouvrir("#modal-form");
