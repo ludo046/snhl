@@ -1,47 +1,130 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Administration SNHL</title>
-<link rel="stylesheet" href="admin.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration · SNHL</title>
+  <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<h1>Administration SNHL</h1>
+  <div class="fond-anime" aria-hidden="true"></div>
 
-<div id="connexion" class="hidden">
-  <form id="form-connexion">
-    <label>E-mail<input type="email" id="email" required></label>
-    <label>Mot de passe<input type="password" id="mdp" required></label>
-    <button type="submit">Se connecter</button>
-  </form>
-</div>
+  <!-- ===== CONNEXION ===== -->
+  <main id="ecran-connexion" class="connexion" hidden>
+    <form id="form-connexion" class="carte-connexion">
+      <img src="../images/logo.jpg" alt="" class="logo-admin" onerror="this.remove()">
+      <h1>Espace club</h1>
+      <p class="sous-titre">Gérez l'agenda du Sport Nature Haute Lozère</p>
+      <label>E-mail
+        <input type="email" id="email" required autocomplete="username">
+      </label>
+      <label>Mot de passe
+        <input type="password" id="mot-de-passe" required autocomplete="current-password">
+      </label>
+      <p id="erreur-connexion" class="erreur" role="alert"></p>
+      <button class="bouton principal pleine-largeur" type="submit">Se connecter</button>
+    </form>
+  </main>
 
-<div id="admin" class="hidden">
-  <button id="deconnexion">Se déconnecter</button>
-  <h2>Ajouter ou modifier un événement</h2>
-  <form id="form-evt">
-    <input type="hidden" id="evt-id">
-    <label>Titre<input id="titre" required></label>
-    <label>Date<input type="date" id="date" required></label>
-    <label>Heure<input id="heure" placeholder="18:30"></label>
-    <label>Lieu<input id="lieu"></label>
-    <label>Catégorie
-      <select id="categorie">
-        <option>Trail</option><option>Montagne</option><option>Groupe</option><option>Stade</option>
-      </select>
-    </label>
-    <label>Description<textarea id="description" rows="3"></textarea></label>
-    <button type="submit">Enregistrer</button>
-    <button type="button" id="annuler">Annuler</button>
-  </form>
-  <p class="msg" id="msg"></p>
-  <h2>Événements</h2>
-  <div id="liste"></div>
-</div>
+  <!-- ===== TABLEAU DE BORD ===== -->
+  <div id="tableau" hidden>
+    <header class="barre">
+      <div class="marque">
+        <img src="../images/logo.jpg" alt="" onerror="this.remove()">
+        <span>SNHL<b>.</b> Admin</span>
+      </div>
+      <div class="droite">
+        <span id="utilisateur" class="utilisateur"></span>
+        <button class="bouton fantome" id="btn-deconnexion">Déconnexion</button>
+      </div>
+    </header>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="admin.js"></script>
+    <main class="contenu">
+      <section class="stats">
+        <div class="stat">
+          <span>Événements</span>
+          <strong id="stat-total">0</strong>
+        </div>
+        <div class="stat">
+          <span>À venir</span>
+          <strong id="stat-venir">0</strong>
+        </div>
+        <div class="stat large">
+          <span>Prochain rendez-vous</span>
+          <strong id="stat-prochain">—</strong>
+        </div>
+      </section>
+
+      <div class="outils">
+        <div class="filtres" id="filtres">
+          <button class="actif" data-filtre="Tous">Tous</button>
+          <button data-filtre="Trail">Trail</button>
+          <button data-filtre="Montagne">Montagne</button>
+          <button data-filtre="Groupe">Groupe</button>
+          <button data-filtre="Stade">Stade</button>
+        </div>
+        <div class="actions-outils">
+          <input type="search" id="recherche" placeholder="Rechercher un titre ou un lieu…">
+          <button class="bouton principal" id="btn-nouveau">+ Nouvel événement</button>
+        </div>
+      </div>
+
+      <div id="liste" class="liste"></div>
+    </main>
+  </div>
+
+  <!-- ===== FORMULAIRE ===== -->
+  <div class="modal" id="modal-form" aria-hidden="true">
+    <form class="fenetre" id="form-evenement">
+      <h2 id="titre-modal">Nouvel événement</h2>
+      <div class="grille-champs">
+        <label class="pleine">Titre
+          <input id="f-titre" required maxlength="120">
+        </label>
+        <label>Date
+          <input type="date" id="f-date" required>
+        </label>
+        <label>Heure
+          <input type="time" id="f-heure" required>
+        </label>
+        <label>Catégorie
+          <select id="f-categorie" required>
+            <option value="Trail">Trail</option>
+            <option value="Montagne">Montagne</option>
+            <option value="Groupe">Groupe</option>
+            <option value="Stade">Stade</option>
+          </select>
+        </label>
+        <label>Lieu
+          <input id="f-lieu" maxlength="120">
+        </label>
+        <label class="pleine">Description
+          <textarea id="f-description" rows="3" maxlength="500"></textarea>
+        </label>
+      </div>
+      <div class="actions-modal">
+        <button type="button" class="bouton fantome" data-fermer>Annuler</button>
+        <button type="submit" class="bouton principal" id="btn-enregistrer">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== CONFIRMATION SUPPRESSION ===== -->
+  <div class="modal" id="modal-suppr" aria-hidden="true">
+    <div class="fenetre petite">
+      <h2>Supprimer cet événement ?</h2>
+      <p id="suppr-texte" class="gris"></p>
+      <div class="actions-modal">
+        <button class="bouton fantome" data-fermer>Annuler</button>
+        <button class="bouton danger" id="btn-confirmer-suppr">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
 </body>
 </html>
