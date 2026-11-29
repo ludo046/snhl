@@ -3,22 +3,25 @@ backend:
   repo: ludo046/snhl
   branch: main
 
-publish_mode: simple
+media_folder: "images"
+public_folder: "/images"
+
+media_library:
+  name: default
 
 collections:
-  - name: "agenda"
+  - name: "evenements"
     label: "Agenda"
     file: "evenements.json"
     format: "json"
     fields:
-      - name: "evenements"
-        label: "Événements"
+      - label: "Événements"
+        name: "evenements"
         widget: "list"
-        summary: "{{titre}} · {{date}} · {{heure}}"
         fields:
-          - { label: "Titre", name: "titre", widget: "string", hint: "Ex. Entraînement sur piste" }
-          - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
-          - { label: "Heure", name: "heure", widget: "string", pattern: ['^([01]\d|2[0-3]):[0-5]\d$', "Format HH:MM, ex. 18:30"] }
-          - { label: "Lieu", name: "lieu", widget: "string" }
-          - { label: "Type", name: "type", widget: "select", options: ["Entraînement", "Sortie", "Course"] }
+          - { label: "Titre", name: "titre", widget: "string" }
+          - { label: "Date (AAAA-MM-JJ)", name: "date", widget: "string" }
+          - { label: "Heure", name: "heure", widget: "string", required: false }
+          - { label: "Lieu", name: "lieu", widget: "string", required: false }
+          - { label: "Catégorie", name: "categorie", widget: "select", options: ["Trail", "Montagne", "Groupe", "Stade"] }
           - { label: "Description", name: "description", widget: "text", required: false }
